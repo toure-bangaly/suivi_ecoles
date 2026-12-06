@@ -1,0 +1,17 @@
+<h1>Ajouter une école</h1>
+
+<%= form_with model: @ecole do |form| %>
+  <p>
+    <%= form.label :nom %>
+    <%= form.text_field :nom %>
+  </p>
+  <p>
+    <%= form.label :ville %>
+    <%= form.text_field :ville %>
+  </p>
+  <p>
+    <%= form.label :etape %>
+    <%= form.text_field :etape  %>
+  </p>
+  <%= form.submit "Enregistrer" %>
+<% end %>

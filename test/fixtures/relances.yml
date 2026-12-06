@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  date_prevue: 2026-12-05
+  raison: MyString
+  etat: MyString
+  date_faite: 2026-12-05
+  ecole: one
+  membre: one
+
+two:
+  date_prevue: 2026-12-05
+  raison: MyString
+  etat: MyString
+  date_faite: 2026-12-05
+  ecole: two
+  membre: two

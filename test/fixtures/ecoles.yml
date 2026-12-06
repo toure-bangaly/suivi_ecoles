@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nom: MyString
+  ville: MyString
+  etape: MyString
+  motif_perte: MyText
+  membre: one
+
+two:
+  nom: MyString
+  ville: MyString
+  etape: MyString
+  motif_perte: MyText
+  membre: two
