@@ -1,6 +1,6 @@
 <h1>Ajouter une école</h1>
 
-<%= form_with model: @ecole do |form| %>
+<%= form_with model: @ecole, data: { controller: "motif-perte" } do |form| %>
   <p>
     <%= form.label :nom %>
     <%= form.text_field :nom %>
@@ -11,7 +11,17 @@
   </p>
   <p>
     <%= form.label :etape %>
-    <%= form.text_field :etape  %>
+    <%= form.select :etape, Ecole::ETAPES, { include_blank: "Choisir une étape" }, data: { motif_perte_target: "etape", action: "change->motif-perte#toggle" } %>
   </p>
+  <p data-motif-perte-target="champ" hidden>
+    <%= form.label :motif_perte, "Motif de perte" %>
+    <%= form.text_area :motif_perte %>
+  </p>
+  <% if current_membre.admin? %>
+  <p>
+    <%= form.label :membre_id, "Responsable" %>
+    <%= form.collection_select :membre_id, Membre.where(role: "terrain"), :id, :nom, include_blank: "Choisir" %>
+  </p>
+  <% end %>
   <%= form.submit "Enregistrer" %>
 <% end %>

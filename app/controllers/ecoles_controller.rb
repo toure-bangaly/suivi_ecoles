@@ -1,15 +1,16 @@
 class EcolesController < ApplicationController
   def index
-    @ecoles = Ecole.all
+    @ecoles = ecoles_autorisees
   end
   def show
-    @ecole = Ecole.find(params[:id])
+    @ecole = ecoles_autorisees.find(params[:id])
   end
   def new
     @ecole = Ecole.new
   end
   def create 
    @ecole = Ecole.new(ecole_params)
+   @ecole.membre = current_membre unless current_membre.admin?
    if @ecole.save 
     redirect_to @ecole
    else
@@ -17,18 +18,30 @@ class EcolesController < ApplicationController
    end
   end
   def edit
-    @ecole = Ecole.find(params[:id]) 
+    @ecole = ecoles_autorisees.find(params[:id])
   end
   def update
-    @ecole = Ecole.find(params[:id])
+    @ecole = ecoles_autorisees.find(params[:id])
     if @ecole.update(ecole_params)
       redirect_to @ecole
     else
       render :edit, status: :unprocessable_entity
     end
-  end    
+  end   
+  def a_relancer
+    @ecoles = ecoles_autorisees.select(&:a_relancer?)
+  end 
   private
   def ecole_params
-    params.expect(ecole: [:nom, :ville, :etape])
+    attrs = [:nom, :ville, :etape, :motif_perte]
+    attrs << :membre_id if current_membre.admin?
+    params.expect(ecole: attrs)
+  end  
+  def ecoles_autorisees
+    if current_membre.admin?
+      Ecole.all
+    else
+      current_membre.ecoles
+    end
   end
 end

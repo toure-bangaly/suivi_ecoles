@@ -4,4 +4,18 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  before_action :require_login
+
+  helper_method :current_membre
+
+  private
+
+  def current_membre
+    @current_membre ||= Membre.find_by(id: session[:membre_id])
+  end
+
+  def require_login
+    redirect_to login_path unless current_membre
+  end
 end

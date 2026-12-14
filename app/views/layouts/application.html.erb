@@ -24,6 +24,12 @@
   </head>
 
   <body>
+    <% if current_membre %>
+      <p>
+        Connecté : <%= current_membre.nom %> (<%= current_membre.role %>)
+        <%= button_to "Déconnexion", logout_path, method: :delete %>
+      </p>
+    <% end %>
     <%= yield %>
   </body>
 </html>

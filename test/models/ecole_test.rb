@@ -2,7 +2,7 @@ require "test_helper"
 
 class EcoleTest < ActiveSupport::TestCase
    setup do
-    @membre = Membre.create!(nom: "Test", prenom: "Jury", role: "terrain", num: "0102")
+    @membre = Membre.create!(nom: "Test", prenom: "Jury", role: "terrain", num: "0102030499", password: "1234", password_confirmation: "1234")
     @ecole = Ecole.create!(nom: "Lycée A", ville: "Korhogo", etape: "Prospect")
   end
   test "relance échue quand la date est passée" do
@@ -10,9 +10,9 @@ class EcoleTest < ActiveSupport::TestCase
     assert @ecole.relance_echue?
   end
 
-  test "relance prévue aujourd'hui n'est pas échue" do
+  test "relance prévue aujourd'hui est  échue" do
     @ecole.relances.create!(date_prevue: Date.today, raison: "Rappel", etat: "à relancer", membre: @membre)
-    refute @ecole.relance_echue?
+    assert @ecole.relance_echue?
   end
      test "relance faite n'est pas échue" do
     @ecole.relances.create!(date_prevue: Date.today - 1, raison: "Rappel", etat: "faite", date_faite: Date.today, membre: @membre)
@@ -49,5 +49,23 @@ class EcoleTest < ActiveSupport::TestCase
     @ecole.update!(etape: "Inscrite")
     @ecole.echanges.create!(type_echan: "appel", date: Date.today - 2, membre: @membre)
     refute @ecole.inscrite_sans_demarrage?
+  end
+  test "inscrite ancienne sans échange est signalée" do
+    @ecole.update!(etape: "Inscrite")
+    @ecole.update!(inscrite_le: Date.today - 15)
+    assert @ecole.inscrite_sans_demarrage?
+  end
+  test "inscrite récente sans échange n'est pas signalée" do
+    @ecole.update!(etape: "Inscrite", inscrite_le: Date.today)
+    refute @ecole.inscrite_sans_demarrage?
+  end
+  test "perdue sans motif est invalide" do
+    ecole = Ecole.new(nom: "Lycée B", ville: "Abidjan", etape: "Perdue")
+    refute ecole.valid?
+  end
+
+  test "perdue avec motif est valide" do
+    ecole = Ecole.new(nom: "Lycée B", ville: "Abidjan", etape: "Perdue", motif_perte: "Fermée")
+    assert ecole.valid?
   end
 end

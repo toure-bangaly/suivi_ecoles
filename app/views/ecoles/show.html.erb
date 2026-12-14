@@ -1,5 +1,87 @@
     <h1><%= @ecole.nom %></h1>
     <p><%= @ecole.ville %></p>
     <p><%= @ecole.etape %></p>
+    <p><%= @ecole.motif_perte if @ecole.motif_perte.present? %></p>
+    <h2>Relances</h2>
+    <% @ecole.relances.each do |relance| %>
+      <p><%= relance.date_prevue %> - <%= relance.raison %> - <%= relance.etat %>
+      <% if relance.etat == "à relancer" %>
+        <%= button_to "Marquer faite", ecole_relance_path(@ecole, relance), method: :patch %>
+      <% end %></p>
+    <% end %>
+    <details>
+      <summary>Ajouter une relance</summary>
+      <%= form_with model: [@ecole, Relance.new] do |form| %>
+        <p>
+          <%= form.label :date_prevue %>
+          <%= form.date_field :date_prevue %>
+        </p>
+        <p>
+          <%= form.label :raison %>
+          <%= form.text_area :raison %>
+        </p>
+        <%= form.submit "Ajouter" %>
+      <% end %>
+    </details>
+    <h3>Contacts</h3>
+    <% @ecole.contacts.each do |contact| %>
+      <p><%= contact.nom %> <%= contact.prenom %> - <%= contact.fonction %> - <%= contact.tel %></p>
+    <% end %>
+    <details>
+      <summary>Ajouter un contact</summary>
+      <%= form_with model: [@ecole, Contact.new] do |form| %>
+        <p>
+          <%= form.label :nom %>
+          <%= form.text_field :nom %>
+        </p>
+        <p>
+          <%= form.label :prenom %>
+          <%= form.text_field :prenom %>
+        </p>
+        <p>
+          <%= form.label :fonction %>
+          <%= form.text_field :fonction %>
+        </p>
+        <p>
+          <%= form.label :tel %>
+          <%= form.text_field :tel %>
+        </p>
+        <%= form.submit "Ajouter" %>
+      <% end %>
+    </details>
+    <h4>Échanges</h4>
+    <% @ecole.echanges.each do |echange| %>
+      <p><%= echange.type_echan %> - <%= echange.date %> - <%= echange.nom_interlocuteur %> - <%= echange.note %> - <%= echange.resultat %> - <%= echange.prochaine_etape %></p>
+    <% end %>
+    <details>
+      <summary>Ajouter un échange</summary>
+      <%= form_with model: [@ecole, Echange.new] do |form| %>
+        <p>
+          <%= form.label :type_echan %>
+          <%= form.text_field :type_echan %>
+        </p>
+        <p>
+          <%= form.label :date %>
+          <%= form.date_field :date %>
+        </p>
+        <p>
+          <%= form.label :nom_interlocuteur %>
+          <%= form.text_field :nom_interlocuteur %>
+        </p>
+        <p>
+          <%= form.label :note %>
+          <%= form.text_area :note %>
+        </p>
+        <p>
+          <%= form.label :resultat %>
+          <%= form.text_area :resultat %>
+        </p>
+        <p>
+          <%= form.label :prochaine_etape %>
+          <%= form.text_area :prochaine_etape %>
+        </p>
+        <%= form.submit "Ajouter" %>
+      <% end %>
+    </details>
     <p><%= link_to "Modifier", edit_ecole_path(@ecole) %></p>
     <p><%= link_to "Retour", ecoles_path %> </p>

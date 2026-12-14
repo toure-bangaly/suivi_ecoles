@@ -1,0 +1,17 @@
+<h1>Écoles à relancer</h1>
+
+<% if @ecoles.empty? %>
+  <p>Aucune école à relancer.</p>
+<% else %>
+  <ul>
+    <% @ecoles.each do |ecole| %>
+      <li>
+        <%= link_to ecole.nom, ecole_path(ecole) %>
+        - <%= ecole.ville %> - <%= ecole.etape %>
+        (motifs : <%= ecole.motifs_relance.join(", ") %>)
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= link_to "Retour à la liste", ecoles_path %>

@@ -3,3 +3,7 @@
   <p><%= link_to ecole.nom, ecole %>  <%= ecole.ville %></p>
 <% end %>
 <p><%= link_to "Ajouter une école", new_ecole_path %> </p>
+<%= link_to "voir les relances", a_relancer_ecoles_path %>
+<% if current_membre.admin? %>
+  <p><%= link_to "Nouveau membre", new_membre_path %></p>
+<% end %>

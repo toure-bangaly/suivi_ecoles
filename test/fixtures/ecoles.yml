@@ -3,13 +3,13 @@
 one:
   nom: MyString
   ville: MyString
-  etape: MyString
+  etape: Prospect
   motif_perte: MyText
   membre: one
 
 two:
   nom: MyString
   ville: MyString
-  etape: MyString
+  etape: Démo faite
   motif_perte: MyText
   membre: two

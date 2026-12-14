@@ -1,0 +1,5 @@
+<h1>Liste des membres</h1>
+<% @membres.each do |membre| %>
+  <p><%= membre.nom %> <%= membre.prenom %> <%= membre.num %> <%= membre.role%></p>
+<% end %>
+<%= link_to "retour", ecoles_path %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_223450) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_193522) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,6 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_223450) do
     t.bigint "membre_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "inscrite_le"
     t.index ["membre_id"], name: "index_ecoles_on_membre_id"
   end
 
@@ -60,6 +61,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_223450) do
     t.string "num"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
+    t.index ["num"], name: "index_membres_on_num", unique: true
   end
 
   create_table "relances", force: :cascade do |t|

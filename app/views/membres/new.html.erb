@@ -1,0 +1,20 @@
+<%= form_with model: @membre do |form| %>
+   <p>
+    <%= form.label :nom %>
+    <%= form.text_field :nom %>
+  </p>
+  <p>
+    <%= form.label :prenom %>
+    <%= form.text_field :prenom %>
+  </p>
+   
+   <p>
+    <%= form.label :num %>
+    <%= form.text_field :num %>
+  </p>
+  <p>
+    <%= form.label :password %>
+    <%= form.text_field :password %>
+  </p>
+    <%= form.submit "Enregistrer" %>
+<% end %>
