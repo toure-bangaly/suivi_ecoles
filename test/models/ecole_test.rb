@@ -40,24 +40,24 @@ class EcoleTest < ActiveSupport::TestCase
     @ecole.echanges.create!(type_echan: "démo", date: Date.today - 3, membre: @membre)
     refute @ecole.demo_sans_suite?
   end
-     test "inscrite sans démarrage après plus de 14 jours" do
-    @ecole.update!(etape: "Inscrite")
+     test "abonnee sans démarrage après plus de 14 jours" do
+    @ecole.update!(etape: "Abonnée")
     @ecole.echanges.create!(type_echan: "appel", date: Date.today - 15, membre: @membre)
-    assert @ecole.inscrite_sans_demarrage?
+    assert @ecole.abonnee_sans_demarrage?
   end
-  test "inscrite démarrée si échange récent" do
-    @ecole.update!(etape: "Inscrite")
+  test "abonnee démarrée si échange récent" do
+    @ecole.update!(etape: "Abonnée")
     @ecole.echanges.create!(type_echan: "appel", date: Date.today - 2, membre: @membre)
-    refute @ecole.inscrite_sans_demarrage?
+    refute @ecole.abonnee_sans_demarrage?
   end
-  test "inscrite ancienne sans échange est signalée" do
-    @ecole.update!(etape: "Inscrite")
+  test "abonnee ancienne sans échange est signalée" do
+    @ecole.update!(etape: "Abonnée")
     @ecole.update!(inscrite_le: Date.today - 15)
-    assert @ecole.inscrite_sans_demarrage?
+    assert @ecole.abonnee_sans_demarrage?
   end
-  test "inscrite récente sans échange n'est pas signalée" do
-    @ecole.update!(etape: "Inscrite", inscrite_le: Date.today)
-    refute @ecole.inscrite_sans_demarrage?
+  test "abonnee récente sans échange n'est pas signalée" do
+    @ecole.update!(etape: "Abonnée", inscrite_le: Date.today)
+    refute @ecole.abonnee_sans_demarrage?
   end
   test "perdue sans motif est invalide" do
     ecole = Ecole.new(nom: "Lycée B", ville: "Abidjan", etape: "Perdue")

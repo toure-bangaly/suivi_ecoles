@@ -1,6 +1,4 @@
-    <h1><%= @ecole.nom %></h1>
-    <p><%= @ecole.ville %></p>
-    <p><%= @ecole.etape %></p>
+    <h1> <%= @ecole.nom %> <%= @ecole.ville %> <%= @ecole.etape %> </h1>
     <p><%= @ecole.motif_perte if @ecole.motif_perte.present? %></p>
     <h2>Relances</h2>
     <% @ecole.relances.each do |relance| %>

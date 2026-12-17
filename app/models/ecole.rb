@@ -1,5 +1,12 @@
 class Ecole < ApplicationRecord
-  ETAPES = ["Prospect", "Démo faite", "Inscrite", "Actif", "Perdue"].freeze
+  ETAPES = ["Prospect", "Démo faite", "Abonnée", "Perdue"].freeze
+  STATUTS = ["active", "inactive", "brouillon"].freeze
+TYPES = ["privé", "public", "mixte"].freeze
+CYCLES = ["1er cycle", "2nd cycle", "1er et 2nd cycle"].freeze
+validates :statut, inclusion: { in: STATUTS }, allow_blank: true
+validates :type_ecole, inclusion: { in: TYPES }, allow_blank: true
+validates :cycle, inclusion: { in: CYCLES }, allow_blank: true
+validates :nombre_classes, :nombre_enseignants, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_blank: true
   validates :etape, inclusion: { in: ETAPES }
   belongs_to :membre, optional: true
   has_many :contacts
@@ -7,9 +14,8 @@ class Ecole < ApplicationRecord
   has_many :relances
   before_save :renseigner_date_inscription
    def renseigner_date_inscription
-     if etape_changed? && etape == "Inscrite"
+     if etape_changed? && etape == "Abonnée" && inscrite_le.nil?
       self.inscrite_le = Date.today
-      inscrite_le = Date.today 
      end
    end
   def relance_echue?
@@ -27,13 +33,13 @@ end
   return false if dernier.nil?
   (Date.today - dernier) > 7
  end
-  def inscrite_sans_demarrage?
-  return false unless etape == "Inscrite"
+  def abonnee_sans_demarrage?
+  return false unless etape == "Abonnée"
   reference = echanges.maximum(:date) || inscrite_le || created_at.to_date
   (Date.today - reference) > 14
 end
  def a_relancer?
-  relance_echue? || perte_usage? || demo_sans_suite? || inscrite_sans_demarrage?
+  relance_echue? || perte_usage? || demo_sans_suite? || abonnee_sans_demarrage?
  end
 
  def motifs_relance
@@ -41,7 +47,7 @@ end
   motifs << "Relance échue" if relance_echue?
   motifs << "Perte d'usage" if perte_usage?
   motifs << "Démo sans suite" if demo_sans_suite?
-  motifs << "Inscrite sans démarrage" if inscrite_sans_demarrage?
+  motifs << "abonnee sans démarrage" if abonnee_sans_demarrage?
   motifs
  end 
  validates :motif_perte, presence: true, if: -> { etape == "Perdue" }

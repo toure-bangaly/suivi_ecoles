@@ -3,7 +3,7 @@
 > Journal de la reconstruction, pour reprendre le travail à chaque session.
 > Projet : `suivi_ecoles` (Ruby on Rails 8 + PostgreSQL), sur Ubuntu.
 
-## Où on en est (mis à jour le 2026-12-14)
+## Où on en est (mis à jour le 2026-12-17)
 
 | Étape | Sujet | État |
 |---|---|---|
@@ -24,14 +24,15 @@
 | 8d | Artefacts Merise : GDF, GOE, MCT | fait (GOE sans règles d'émission, MCT branché comme GOE, GDF en schéma) |
 | 8e | MOT (organisation des traitements) | fait (tableau 11 PF, schémas MCT reliés, acteurs/lieux/ressources) |
 | 8f | MPD (Modèle Physique de Données) | fait (5 tables Merise vérifiées, 2026-12-14) |
-| 9 | Appeler une IA depuis le code | à faire |
-| 10 | Git, GitHub, mise en ligne | à faire |
+| 8g | Refonte étape + nouveaux champs école | fait (Abonnée, statut/type_ecole/cycle/drena/nombres, tests 22/22) |
+| 9 | Appeler une IA depuis le code | en cours (choix : Gemini) |
+| 10 | Git, GitHub, mise en ligne | fait (app live sur Render, 1er admin prod créé, connexion OK) |
 
-Dernier commit : `1da1d98` "Étape 5-6 : contacts, échanges, relances et validations".
+Dernier commit : `218220f` "Étapes 7-8 : relances, auth, rôles et gestion membres". Remote : `origin` https://github.com/toure-bangaly/suivi_ecoles.git (main). URL : https://suivi-ecoles.onrender.com
 
 ## La prochaine action
 
-**MPD validé (2026-12-14).** Prochaine étape : **9 - Appeler une IA depuis le code**.
+Étape 9 : appeler Gemini depuis le code (cas à choisir : résumer les échanges ou suggérer la prochaine relance). Ensuite : MOpT.
 
 Décisions MPD :
 - Format Merise : cartouche (Table, Support, Organisation, Longueur + Clé primaire) puis 5 colonnes (Variable, Description, Type, Taille, Remarque).
@@ -150,6 +151,15 @@ Déroulement : tous les jours sans heure fixe. PF7 et PF9 : quotidien, temps dif
 - Contacts direction : route imbriquée `contacts#create` sous `ecoles`, `ContactsController#create` (contact lié à l'école + `current_membre`), section liste + formulaire sur `ecoles/show`.
 - Échanges : route imbriquée `echanges#create` sous `ecoles`, `EchangesController#create` (échange lié à l'école + `current_membre`), section liste + formulaire sur `ecoles/show`.
 
+## Décisions 8g (2026-12-17)
+
+- Étapes officielles (4) : `Prospect`, `Démo faite`, `Abonnée`, `Perdue`. Ancien `Inscrite` renommé en `Abonnée`, `Actif` supprimé ; méthode `abonnee_sans_demarrage?` (sans accent) et `inscrite_le` conservé.
+- Nouveaux champs `ecoles` (migration) : `statut` (active/inactive/brouillon), `type_ecole` (privé/public/mixte), `cycle` (1er cycle/2nd cycle/1er et 2nd cycle), `drena` (string), `nombre_classes` et `nombre_enseignants` (integer).
+- Constantes `STATUTS`, `TYPES`, `CYCLES` dans `Ecole`, validations `inclusion` avec `allow_blank: true` et `numericality` >= 0 pour les nombres ; champs ajoutés dans `ecole_params`, `new` et `edit`.
+- Données existantes migrées : 3 `Inscrite` -> `Abonnée`. Suite verte : 22 runs, 47 assertions, 0 failure.
+- Piège : `"Abonnée"` est sensible à la casse et à l’accent. `"abonnee"`, `"abonnée"`, `"Abonnee"` sont refusés par la validation `inclusion`. Copier depuis `ETAPES` plutôt que retaper.
+- Piège : `self.inscrite_le = Date.today` (setter) mais `update!(inscrite_le: ...)` (clé de hash, sans `self.`). La ligne `inscrite_le = Date.today` sans `self.` ne servait à rien et a été supprimée.
+
 ## Notes et pièges rencontrés
 
 - Ruby sensible à la casse : classe `Ecole` (majuscule), méthode d'association `contacts` (minuscule).
@@ -177,3 +187,4 @@ Déroulement : tous les jours sans heure fixe. PF7 et PF9 : quotidien, temps dif
 - Piège validateur : `validates :num, format: { with: ... }, message: "..."` provoque `ArgumentError: Unknown validator: 'MessageValidator'`. `message:` doit être DANS le hash du validateur : `format: { with: ..., message: "..." }`.
 - Responsabilité d'une école = `ecoles.membre_id` (déjà en base). `ecole.membre = terrain` côté Rails. `Ecole.where(membre_id: nil).update_all(membre_id: terrain.id)` pour les données existantes.
 - VS Code affichait des fichiers vides ou périmés : vérifier `pwd` avant `code <chemin>`, et faire `Ctrl+Shift+P` > `Revert File` pour recharger depuis le disque.
+- Render gratuit : pas de Shell. Créer le 1er admin prod depuis son PC avec `RAILS_ENV=production DATABASE_URL="URL_EXTERNE" bin/rails runner '...'` (URL **External**, pas Internal). `rails runner` n'affiche rien en cas de succès ; l'avertissement libvips est non bloquant ici.

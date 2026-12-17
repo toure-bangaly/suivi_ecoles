@@ -10,6 +10,30 @@
     <%= form.text_field :ville %>
   </p>
   <p>
+    <%= form.label :statut %>
+    <%= form.select :statut, Ecole::STATUTS, { include_blank: "Choisir un statut" } %>
+  </p>
+  <p>
+    <%= form.label :type_ecole %>
+    <%= form.select :type_ecole, Ecole::TYPES, { include_blank: "Choisir un type" } %>
+  </p>
+  <p>
+    <%= form.label :cycle %>
+    <%= form.select :cycle, Ecole::CYCLES, { include_blank: "Choisir un cycle" } %>
+  </p>
+  <p>
+    <%= form.label :drena %>
+    <%= form.text_field :drena %>
+  </p>
+  <p>
+    <%= form.label :nombre_classes %>
+    <%= form.number_field :nombre_classes, min: 0 %>
+  </p>
+  <p>
+    <%= form.label :nombre_enseignants %>
+    <%= form.number_field :nombre_enseignants, min: 0 %>
+  </p>
+  <p>
     <%= form.label :etape %>
     <%= form.select :etape, Ecole::ETAPES, { include_blank: "Choisir une étape" }, data: { motif_perte_target: "etape", action: "change->motif-perte#toggle" } %>
   </p>

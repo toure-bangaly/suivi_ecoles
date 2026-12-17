@@ -1,6 +1,6 @@
 <h1>Mes écoles</h1>
 <% @ecoles.each do |ecole| %>
-  <p><%= link_to ecole.nom, ecole %>  <%= ecole.ville %></p>
+  <p><%= link_to ecole.nom, ecole %>  <%= ecole.ville %> <%=ecole.etape%> </p>
 <% end %>
 <p><%= link_to "Ajouter une école", new_ecole_path %> </p>
 <%= link_to "voir les relances", a_relancer_ecoles_path %>

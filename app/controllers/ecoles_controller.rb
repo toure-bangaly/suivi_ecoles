@@ -33,7 +33,7 @@ class EcolesController < ApplicationController
   end 
   private
   def ecole_params
-    attrs = [:nom, :ville, :etape, :motif_perte]
+    attrs = [:nom, :ville, :etape, :motif_perte, :statut, :type_ecole, :cycle, :drena, :nombre_classes, :nombre_enseignants]
     attrs << :membre_id if current_membre.admin?
     params.expect(ecole: attrs)
   end  
