@@ -24,12 +24,26 @@
   </head>
 
   <body>
-    <% if current_membre %>
-      <p>
-        Connecté : <%= current_membre.nom %> (<%= current_membre.role %>)
-        <%= button_to "Déconnexion", logout_path, method: :delete %>
-      </p>
-    <% end %>
+  <header class="topbar">
+    <div>
+      <span class="brand">Suivi Écoles</span>
+      <% if current_membre %>
+        <%= link_to "Écoles", ecoles_path %>
+        <%= link_to "À relancer", a_relancer_ecoles_path %>
+        <%= link_to "Nouveau membre", new_membre_path if current_membre.admin? %>
+      <% end %>
+    </div>
+    <div>
+      <% if current_membre %>
+        <%= current_membre.prenom %> <%= current_membre.nom %> (<%= current_membre.role %>)
+        <%= button_to "Déconnexion", logout_path, method: :delete, class: "btn" %>
+      <% end %>
+    </div>
+  </header>
+  <main class="container">
+    <% if notice.present? %><p class="flash notice"><%= notice %></p><% end %>
+    <% if alert.present? %><p class="flash alert"><%= alert %></p><% end %>
     <%= yield %>
-  </body>
+  </main>
+</body>
 </html>

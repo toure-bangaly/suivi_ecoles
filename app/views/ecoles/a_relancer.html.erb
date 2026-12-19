@@ -1,17 +1,36 @@
-<h1>Écoles à relancer</h1>
+<div class="page-header">
+  <div>
+    <h1>Écoles à relancer</h1>
+    <p class="muted"><%= @ecoles.size %> établissement<%= "s" if @ecoles.size > 1 %> à contacter.</p>
+  </div>
+  <div class="actions">
+    <%= link_to "Retour à la liste", ecoles_path, class: "btn btn-secondary" %>
+  </div>
+</div>
 
-<% if @ecoles.empty? %>
-  <p>Aucune école à relancer.</p>
-<% else %>
-  <ul>
-    <% @ecoles.each do |ecole| %>
-      <li>
-        <%= link_to ecole.nom, ecole_path(ecole) %>
-        - <%= ecole.ville %> - <%= ecole.etape %>
-        (motifs : <%= ecole.motifs_relance.join(", ") %>)
-      </li>
-    <% end %>
-  </ul>
-<% end %>
-
-<%= link_to "Retour à la liste", ecoles_path %>
+<section class="card">
+  <% if @ecoles.empty? %>
+    <p class="empty-state">Aucune école à relancer.</p>
+  <% else %>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>École</th><th>Étape</th><th>Responsable</th><th>Raisons</th></tr>
+        </thead>
+        <tbody>
+          <% @ecoles.each do |ecole| %>
+            <tr>
+              <td>
+                <%= link_to ecole.nom, ecole_path(ecole) %>
+                <br><span class="muted"><%= ecole.ville %></span>
+              </td>
+              <td><span class="badge badge-<%= ecole.etape.parameterize %>"><%= ecole.etape %></span></td>
+              <td><%= ecole.membre ? "#{ecole.membre.prenom} #{ecole.membre.nom}" : "Sans responsable" %></td>
+              <td><%= ecole.motifs_relance.join(", ") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</section>

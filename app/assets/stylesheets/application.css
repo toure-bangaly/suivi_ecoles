@@ -8,3 +8,49 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+:root{--primary:#1f4b6e;--primary-dark:#163a57;--bg:#f6f8fb;--surface:#fff;--text:#1f2937;--muted:#6b7280;--border:#dbe3ee;--danger:#b42318;--success:#15803d;--radius:8px}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--primary)} .container{max-width:1100px;margin:0 auto;padding:24px}
+.topbar{background:var(--primary);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar a{color:#fff;text-decoration:none;margin-right:12px} .brand{font-weight:700;font-size:1.1rem;margin-right:20px}
+.flash{padding:10px 14px;border-radius:var(--radius);margin-bottom:16px}.flash.notice{background:#ecfdf3;color:var(--success);border:1px solid #bbf7d0}.flash.alert{background:#fef2f2;color:var(--danger);border:1px solid #fecaca}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface)} th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top} th{background:#eef3f8}
+.btn,button,input[type=submit]{background:var(--primary);color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+.btn:hover,button:hover,input[type=submit]:hover{background:var(--primary-dark)} form.button_to{display:inline}
+input[type=text],input[type=tel],input[type=password],input[type=date],input[type=datetime-local],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font:inherit}
+label{font-weight:600;display:block;margin-bottom:4px} .field{margin-bottom:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;background:#e8eef5}
+.ai-result{background:#f0f6ff;border:1px solid #cfe0f5;border-radius:var(--radius);padding:12px;margin:10px 0}
+.page-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.page-header h1{margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-secondary{background:#e8eef5;color:var(--primary)}
+.btn-secondary:hover{background:#d7e3ef}
+.btn-sm{padding:5px 10px;font-size:.85rem}
+.table-responsive{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
+.table-responsive table{margin:0}
+.field{margin-bottom:14px}
+.radio-group{display:flex;gap:12px;flex-wrap:wrap}
+.radio{display:flex;align-items:center;gap:6px;font-weight:400}
+.radio input[type=radio]{width:auto;margin:0}
+details.details-form{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+details.details-form summary{cursor:pointer;font-weight:600;color:var(--primary);margin-bottom:10px}
+.empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted)}
+.muted{color:var(--muted)}
+.auth-card{max-width:420px;margin:40px auto}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0}
+.summary-grid div{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:10px}
+.summary-grid dt{font-size:.75rem;text-transform:uppercase;color:var(--muted);font-weight:700}
+.summary-grid dd{margin:4px 0 0}
+.badge-prospect{background:#e0f2fe;color:#075985}
+.badge-demo-faite{background:#ede9fe;color:#5b21b6}
+.badge-abonnee{background:#dcfce7;color:#166534}
+.badge-perdue{background:#fee2e2;color:#991b1b}
+.badge-active{background:#dcfce7;color:#166534}
+.badge-inactive{background:#fef3c7;color:#92400e}
+.badge-brouillon{background:#f3f4f6;color:#4b5563}
+.badge-a-relancer{background:#ffedd5;color:#9a3412}
+.badge-faite{background:#dcfce7;color:#166534}
+[hidden]{display:none!important}
+@media(max-width:700px){.topbar{align-items:flex-start}.page-header{align-items:flex-start}.table-responsive{border:0}th,td{white-space:nowrap}}

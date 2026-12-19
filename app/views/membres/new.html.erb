@@ -1,20 +1,19 @@
-<%= form_with model: @membre do |form| %>
-   <p>
-    <%= form.label :nom %>
-    <%= form.text_field :nom %>
-  </p>
-  <p>
-    <%= form.label :prenom %>
-    <%= form.text_field :prenom %>
-  </p>
-   
-   <p>
-    <%= form.label :num %>
-    <%= form.text_field :num %>
-  </p>
-  <p>
-    <%= form.label :password %>
-    <%= form.text_field :password %>
-  </p>
-    <%= form.submit "Enregistrer" %>
-<% end %>
+<div class="page-header">
+  <div>
+    <h1>Nouveau membre</h1>
+    <p class="muted">Créer un compte terrain.</p>
+  </div>
+  <div class="actions">
+    <%= link_to "Retour", ecoles_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<section class="card">
+  <%= form_with model: @membre do |form| %>
+    <div class="field"><%= form.label :nom %><%= form.text_field :nom %></div>
+    <div class="field"><%= form.label :prenom %><%= form.text_field :prenom %></div>
+    <div class="field"><%= form.label :num %><%= form.text_field :num %></div>
+    <div class="field"><%= form.label :password %><%= form.password_field :password %></div>
+    <%= form.submit "Enregistrer", class: "btn" %>
+  <% end %>
+</section>

@@ -1,17 +1,16 @@
-<h1>Connexion</h1>
+<section class="card auth-card">
+  <h1>Connexion</h1>
+  <p class="muted">Saisissez votre téléphone et votre code à 4 chiffres.</p>
 
-<% if flash.now[:alert] %>
-  <p><%= flash.now[:alert] %></p>
-<% end %>
-
-<%= form_with url: login_path, method: :post do |form| %>
-  <p>
-    <%= form.label :num, "Téléphone" %>
-    <%= form.telephone_field :num %>
-  </p>
-  <p>
-    <%= form.label :password, "Code (4 chiffres)" %>
-    <%= form.password_field :password, maxlength: 4, inputmode: "numeric" %>
-  </p>
-  <%= form.submit "Se connecter" %>
-<% end %>
+  <%= form_with url: login_path, method: :post do |form| %>
+    <div class="field">
+      <%= form.label :num, "Téléphone" %>
+      <%= form.telephone_field :num %>
+    </div>
+    <div class="field">
+      <%= form.label :password, "Code (4 chiffres)" %>
+      <%= form.password_field :password, maxlength: 4, inputmode: "numeric" %>
+    </div>
+    <%= form.submit "Se connecter", class: "btn" %>
+  <% end %>
+</section>

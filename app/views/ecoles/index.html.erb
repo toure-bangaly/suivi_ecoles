@@ -1,9 +1,64 @@
-<h1>Mes écoles</h1>
-<% @ecoles.each do |ecole| %>
-  <p><%= link_to ecole.nom, ecole %>  <%= ecole.ville %> <%=ecole.etape%> </p>
+<div class="page-header">
+  <div>
+    <h1>Mes écoles</h1>
+    <p class="muted">Vue d'ensemble du suivi des établissements.</p>
+  </div>
+  <div class="actions">
+    <%= link_to "Ajouter une école", new_ecole_path, class: "btn" %>
+    <%= link_to "À relancer", a_relancer_ecoles_path, class: "btn btn-secondary" %>
+    <%= button_to "Rapport pédagogique global", rapport_pedagogique_ecoles_path, method: :post, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<% if @rapport.present? %>
+  <div class="card ai-result">
+    <strong>Rapport pédagogique</strong>
+    <%= simple_format(@rapport) %>
+  </div>
 <% end %>
-<p><%= link_to "Ajouter une école", new_ecole_path %> </p>
-<%= link_to "voir les relances", a_relancer_ecoles_path %>
+
+<% if @ecoles.empty? %>
+  <p class="empty-state">Aucune école.</p>
+<% else %>
+  <div class="card table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Établissement</th><th>DRENA</th><th>Type</th><th>Cycle</th><th>Statut</th>
+          <th>Classes</th><th>Enseignants</th><th>Étape</th><th>Responsable</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @ecoles.each do |ecole| %>
+          <tr>
+            <td><%= link_to ecole.nom, ecole %></td>
+            <td><%= ecole.drena.presence || "—" %></td>
+            <td><%= ecole.type_ecole.presence || "—" %></td>
+            <td><%= ecole.cycle.presence || "—" %></td>
+            <td>
+              <% if ecole.statut.present? %>
+                <span class="badge badge-<%= ecole.statut.parameterize %>"><%= ecole.statut %></span>
+              <% else %>
+                <span class="muted">—</span>
+              <% end %>
+            </td>
+            <td><%= ecole.nombre_classes.presence || "—" %></td>
+            <td><%= ecole.nombre_enseignants.presence || "—" %></td>
+            <td><span class="badge badge-<%= ecole.etape.parameterize %>"><%= ecole.etape %></span></td>
+            <td><%= ecole.membre ? "#{ecole.membre.prenom} #{ecole.membre.nom}" : "—" %></td>
+            <td>
+              <div class="actions">
+                <%= link_to "Voir", ecole, class: "btn btn-secondary btn-sm" %>
+                <%= link_to "Modifier", edit_ecole_path(ecole), class: "btn btn-secondary btn-sm" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
 <% if current_membre.admin? %>
-  <p><%= link_to "Nouveau membre", new_membre_path %></p>
+  <p><%= link_to "Nouveau membre", new_membre_path, class: "btn btn-secondary" %></p>
 <% end %>

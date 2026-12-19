@@ -1,51 +1,37 @@
-<h1>Ajouter une école</h1>
+<div class="page-header">
+  <div>
+    <h1>Ajouter une école</h1>
+    <p class="muted">Renseignez les informations de l'établissement.</p>
+  </div>
+  <div class="actions">
+    <%= link_to "Retour", ecoles_path, class: "btn btn-secondary" %>
+  </div>
+</div>
 
-<%= form_with model: @ecole, data: { controller: "motif-perte" } do |form| %>
-  <p>
-    <%= form.label :nom %>
-    <%= form.text_field :nom %>
-  </p>
-  <p>
-    <%= form.label :ville %>
-    <%= form.text_field :ville %>
-  </p>
-  <p>
-    <%= form.label :statut %>
-    <%= form.select :statut, Ecole::STATUTS, { include_blank: "Choisir un statut" } %>
-  </p>
-  <p>
-    <%= form.label :type_ecole %>
-    <%= form.select :type_ecole, Ecole::TYPES, { include_blank: "Choisir un type" } %>
-  </p>
-  <p>
-    <%= form.label :cycle %>
-    <%= form.select :cycle, Ecole::CYCLES, { include_blank: "Choisir un cycle" } %>
-  </p>
-  <p>
-    <%= form.label :drena %>
-    <%= form.text_field :drena %>
-  </p>
-  <p>
-    <%= form.label :nombre_classes %>
-    <%= form.number_field :nombre_classes, min: 0 %>
-  </p>
-  <p>
-    <%= form.label :nombre_enseignants %>
-    <%= form.number_field :nombre_enseignants, min: 0 %>
-  </p>
-  <p>
-    <%= form.label :etape %>
-    <%= form.select :etape, Ecole::ETAPES, { include_blank: "Choisir une étape" }, data: { motif_perte_target: "etape", action: "change->motif-perte#toggle" } %>
-  </p>
-  <p data-motif-perte-target="champ" hidden>
-    <%= form.label :motif_perte, "Motif de perte" %>
-    <%= form.text_area :motif_perte %>
-  </p>
-  <% if current_membre.admin? %>
-  <p>
-    <%= form.label :membre_id, "Responsable" %>
-    <%= form.collection_select :membre_id, Membre.where(role: "terrain"), :id, :nom, include_blank: "Choisir" %>
-  </p>
+<section class="card">
+  <%= form_with model: @ecole, data: { controller: "motif-perte" } do |form| %>
+    <div class="field"><%= form.label :nom %><%= form.text_field :nom %></div>
+    <div class="field"><%= form.label :ville %><%= form.text_field :ville %></div>
+    <div class="field"><%= form.label :statut %><%= form.select :statut, Ecole::STATUTS, { include_blank: "Choisir un statut" } %></div>
+    <div class="field"><%= form.label :type_ecole %><%= form.select :type_ecole, Ecole::TYPES, { include_blank: "Choisir un type" } %></div>
+    <div class="field"><%= form.label :cycle %><%= form.select :cycle, Ecole::CYCLES, { include_blank: "Choisir un cycle" } %></div>
+    <div class="field"><%= form.label :drena %><%= form.text_field :drena %></div>
+    <div class="field"><%= form.label :nombre_classes %><%= form.number_field :nombre_classes, min: 0 %></div>
+    <div class="field"><%= form.label :nombre_enseignants %><%= form.number_field :nombre_enseignants, min: 0 %></div>
+    <div class="field">
+      <%= form.label :etape %>
+      <%= form.select :etape, Ecole::ETAPES, { include_blank: "Choisir une étape" }, data: { motif_perte_target: "etape", action: "change->motif-perte#toggle" } %>
+    </div>
+    <div class="field" data-motif-perte-target="champ" hidden>
+      <%= form.label :motif_perte, "Motif de perte" %>
+      <%= form.text_area :motif_perte %>
+    </div>
+    <% if current_membre.admin? %>
+      <div class="field">
+        <%= form.label :membre_id, "Responsable" %>
+        <%= form.collection_select :membre_id, Membre.where(role: "terrain"), :id, :nom, include_blank: "Choisir" %>
+      </div>
+    <% end %>
+    <%= form.submit "Enregistrer", class: "btn" %>
   <% end %>
-  <%= form.submit "Enregistrer" %>
-<% end %>
+</section>

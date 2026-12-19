@@ -1,85 +1,211 @@
-    <h1> <%= @ecole.nom %> <%= @ecole.ville %> <%= @ecole.etape %> </h1>
-    <p><%= @ecole.motif_perte if @ecole.motif_perte.present? %></p>
-    <h2>Relances</h2>
-    <% @ecole.relances.each do |relance| %>
-      <p><%= relance.date_prevue %> - <%= relance.raison %> - <%= relance.etat %>
-      <% if relance.etat == "à relancer" %>
-        <%= button_to "Marquer faite", ecole_relance_path(@ecole, relance), method: :patch %>
-      <% end %></p>
+<div class="page-header">
+  <div>
+    <h1><%= @ecole.nom %></h1>
+    <p class="muted">
+      <%= @ecole.ville %>
+      <span class="badge badge-<%= @ecole.etape.parameterize %>"><%= @ecole.etape %></span>
+    </p>
+    <% if @ecole.motif_perte.present? %>
+      <p><strong>Motif de perte :</strong> <%= @ecole.motif_perte %></p>
     <% end %>
-    <details>
-      <summary>Ajouter une relance</summary>
-      <%= form_with model: [@ecole, Relance.new] do |form| %>
-        <p>
-          <%= form.label :date_prevue %>
-          <%= form.date_field :date_prevue %>
-        </p>
-        <p>
-          <%= form.label :raison %>
-          <%= form.text_area :raison %>
-        </p>
-        <%= form.submit "Ajouter" %>
-      <% end %>
-    </details>
-    <h3>Contacts</h3>
-    <% @ecole.contacts.each do |contact| %>
-      <p><%= contact.nom %> <%= contact.prenom %> - <%= contact.fonction %> - <%= contact.tel %></p>
+  </div>
+  <div class="actions">
+    <%= link_to "Modifier", edit_ecole_path(@ecole), class: "btn btn-secondary" %>
+    <%= link_to "Retour", ecoles_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<section class="card">
+  <h2>Fiche établissement</h2>
+  <dl class="summary-grid">
+    <div><dt>DRENA</dt><dd><%= @ecole.drena.presence || "—" %></dd></div>
+    <div><dt>Type</dt><dd><%= @ecole.type_ecole.presence || "—" %></dd></div>
+    <div><dt>Cycle</dt><dd><%= @ecole.cycle.presence || "—" %></dd></div>
+    <div>
+      <dt>Statut</dt>
+      <dd>
+        <% if @ecole.statut.present? %>
+          <span class="badge badge-<%= @ecole.statut.parameterize %>"><%= @ecole.statut %></span>
+        <% else %>
+          —
+        <% end %>
+      </dd>
+    </div>
+    <div><dt>Classes</dt><dd><%= @ecole.nombre_classes.presence || "—" %></dd></div>
+    <div><dt>Enseignants</dt><dd><%= @ecole.nombre_enseignants.presence || "—" %></dd></div>
+    <div><dt>Responsable</dt><dd><%= @ecole.membre ? "#{@ecole.membre.prenom} #{@ecole.membre.nom}" : "—" %></dd></div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Relances</h2>
+  <div class="actions">
+    <%= button_to "Suggérer une relance", suggerer_relance_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+  </div>
+
+  <% if @suggestion_relance.present? %>
+    <div class="ai-result">
+      <strong>Suggestion</strong>
+      <%= simple_format(@suggestion_relance) %>
+    </div>
+  <% end %>
+
+  <% if @ecole.relances.empty? %>
+    <p class="empty-state">Aucune relance.</p>
+  <% else %>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Date prévue</th><th>Raison</th><th>État</th><th>Action</th></tr></thead>
+        <tbody>
+          <% @ecole.relances.order(date_prevue: :desc).each do |relance| %>
+            <tr>
+              <td><%= relance.date_prevue %></td>
+              <td><%= relance.raison %></td>
+              <td><span class="badge badge-<%= relance.etat.parameterize %>"><%= relance.etat %></span></td>
+              <td>
+                <% if relance.etat == "à relancer" %>
+                  <%= button_to "Marquer faite", ecole_relance_path(@ecole, relance), method: :patch, class: "btn btn-sm" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <details class="details-form">
+    <summary>Ajouter une relance</summary>
+    <%= form_with model: [@ecole, Relance.new] do |form| %>
+      <div class="field"><%= form.label :date_prevue %><%= form.date_field :date_prevue %></div>
+      <div class="field"><%= form.label :raison %><%= form.text_area :raison %></div>
+      <%= form.submit "Ajouter", class: "btn" %>
     <% end %>
-    <details>
-      <summary>Ajouter un contact</summary>
-      <%= form_with model: [@ecole, Contact.new] do |form| %>
-        <p>
-          <%= form.label :nom %>
-          <%= form.text_field :nom %>
-        </p>
-        <p>
-          <%= form.label :prenom %>
-          <%= form.text_field :prenom %>
-        </p>
-        <p>
-          <%= form.label :fonction %>
-          <%= form.text_field :fonction %>
-        </p>
-        <p>
-          <%= form.label :tel %>
-          <%= form.text_field :tel %>
-        </p>
-        <%= form.submit "Ajouter" %>
-      <% end %>
-    </details>
-    <h4>Échanges</h4>
-    <% @ecole.echanges.each do |echange| %>
-      <p><%= echange.type_echan %> - <%= echange.date %> - <%= echange.nom_interlocuteur %> - <%= echange.note %> - <%= echange.resultat %> - <%= echange.prochaine_etape %></p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Contacts</h2>
+  <div class="actions">
+    <%= button_to "Préparer un appel", preparer_appel_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+  </div>
+
+  <% if @preparation_appel.present? %>
+    <div class="ai-result">
+      <strong>Préparation d'appel</strong>
+      <%= simple_format(@preparation_appel) %>
+    </div>
+  <% end %>
+
+  <% if @ecole.contacts.empty? %>
+    <p class="empty-state">Aucun contact.</p>
+  <% else %>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Nom</th><th>Fonction</th><th>Téléphone</th></tr></thead>
+        <tbody>
+          <% @ecole.contacts.order(:nom).each do |contact| %>
+            <tr>
+              <td><%= contact.prenom %> <%= contact.nom %></td>
+              <td><%= contact.fonction.presence || "—" %></td>
+              <td><%= contact.tel.presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <details class="details-form">
+    <summary>Ajouter un contact</summary>
+    <%= form_with model: [@ecole, Contact.new] do |form| %>
+      <div class="field"><%= form.label :nom %><%= form.text_field :nom %></div>
+      <div class="field"><%= form.label :prenom %><%= form.text_field :prenom %></div>
+      <div class="field"><%= form.label :fonction %><%= form.text_field :fonction %></div>
+      <div class="field"><%= form.label :tel %><%= form.text_field :tel %></div>
+      <%= form.submit "Ajouter", class: "btn" %>
     <% end %>
-    <details>
-      <summary>Ajouter un échange</summary>
-      <%= form_with model: [@ecole, Echange.new] do |form| %>
-        <p>
-          <%= form.label :type_echan %>
-          <%= form.text_field :type_echan %>
-        </p>
-        <p>
-          <%= form.label :date %>
-          <%= form.date_field :date %>
-        </p>
-        <p>
-          <%= form.label :nom_interlocuteur %>
-          <%= form.text_field :nom_interlocuteur %>
-        </p>
-        <p>
-          <%= form.label :note %>
-          <%= form.text_area :note %>
-        </p>
-        <p>
-          <%= form.label :resultat %>
-          <%= form.text_area :resultat %>
-        </p>
-        <p>
-          <%= form.label :prochaine_etape %>
-          <%= form.text_area :prochaine_etape %>
-        </p>
-        <%= form.submit "Ajouter" %>
-      <% end %>
-    </details>
-    <p><%= link_to "Modifier", edit_ecole_path(@ecole) %></p>
-    <p><%= link_to "Retour", ecoles_path %> </p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Échanges</h2>
+  <div class="actions">
+    <%= button_to "Résumer les échanges", resumer_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+  </div>
+
+  <% if @resume.present? %>
+    <div class="ai-result">
+      <strong>Résumé</strong>
+      <%= simple_format(@resume) %>
+    </div>
+  <% end %>
+
+  <% if @ecole.echanges.empty? %>
+    <p class="empty-state">Aucun échange.</p>
+  <% else %>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Type</th><th>Date</th><th>Interlocuteur</th><th>Résultat</th><th>Prochaine étape</th><th>Note</th></tr></thead>
+        <tbody>
+          <% @ecole.echanges.order(date: :desc).each do |echange| %>
+            <tr>
+              <td><%= echange.type_echan %></td>
+              <td><%= echange.date %></td>
+              <td><%= echange.nom_interlocuteur.presence || "—" %></td>
+              <td><%= echange.resultat %></td>
+              <td><%= echange.prochaine_etape.presence || "—" %></td>
+              <td><%= echange.note.presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <details class="details-form">
+    <summary>Ajouter un échange</summary>
+    <%= form_with model: [@ecole, Echange.new] do |form| %>
+      <div class="field">
+        <label>Type d'échange *</label>
+        <div class="radio-group">
+          <% Echange::TYPES.each do |t| %>
+            <label class="radio"><%= form.radio_button :type_echan, t %> <%= t %></label>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="field"><%= form.label :date, "Date et heure *" %><%= form.datetime_local_field :date %></div>
+
+      <div class="field">
+        <%= form.label :nom_interlocuteur, "Interlocuteur" %>
+        <%= form.select :nom_interlocuteur,
+              @ecole.contacts.map { |c| ["#{c.prenom} #{c.nom} (#{c.fonction})", "#{c.prenom} #{c.nom}".strip] },
+              { include_blank: "— Aucun / Autre —" } %>
+        <small class="muted">Laissez vide pour un échange sans interlocuteur précis.</small>
+      </div>
+
+      <div class="field">
+        <label>Résultat *</label>
+        <div class="radio-group">
+          <% Echange::RESULTATS.each do |r| %>
+            <label class="radio"><%= form.radio_button :resultat, r %> <%= r %></label>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="field"><%= form.label :prochaine_etape, "Prochaine étape" %><%= form.text_field :prochaine_etape %></div>
+
+      <div class="field" data-controller="dictation">
+        <%= form.label :note, "Note" %>
+        <%= form.text_area :note, maxlength: 2000, data: { dictation_target: "note" } %>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="click->dictation#toggle" data-dictation-target="button">Dicter</button>
+        </div>
+        <small class="muted">2000 caractères au plus. N'écrivez pas le nom d'un élève : les notes peuvent servir aux assistants.</small>
+      </div>
+
+      <%= form.submit "Ajouter", class: "btn" %>
+    <% end %>
+  </details>
+</section>

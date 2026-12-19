@@ -3,7 +3,7 @@
 > Journal de la reconstruction, pour reprendre le travail à chaque session.
 > Projet : `suivi_ecoles` (Ruby on Rails 8 + PostgreSQL), sur Ubuntu.
 
-## Où on en est (mis à jour le 2026-12-17)
+## Où on en est (mis à jour le 2026-12-19)
 
 | Étape | Sujet | État |
 |---|---|---|
@@ -25,14 +25,15 @@
 | 8e | MOT (organisation des traitements) | fait (tableau 11 PF, schémas MCT reliés, acteurs/lieux/ressources) |
 | 8f | MPD (Modèle Physique de Données) | fait (5 tables Merise vérifiées, 2026-12-14) |
 | 8g | Refonte étape + nouveaux champs école | fait (Abonnée, statut/type_ecole/cycle/drena/nombres, tests 22/22) |
-| 9 | Appeler une IA depuis le code | en cours (choix : Gemini) |
+| 9 | Appeler une IA depuis le code (OpenRouter) | en cours |
 | 10 | Git, GitHub, mise en ligne | fait (app live sur Render, 1er admin prod créé, connexion OK) |
+| 11 | Mise en forme professionnelle (thème clair bleu) | fait (2026-12-19, layout + vues + CSS, tests verts) |
 
-Dernier commit : `218220f` "Étapes 7-8 : relances, auth, rôles et gestion membres". Remote : `origin` https://github.com/toure-bangaly/suivi_ecoles.git (main). URL : https://suivi-ecoles.onrender.com
+Dernier commit : `878830b` "Mise à jour schema.rb : nouveaux champs écoles" (après `3cb7bd3` "Refonte école : étapes et nouveaux champs"). Remote : `origin` https://github.com/toure-bangaly/suivi_ecoles.git (main). URL : https://suivi-ecoles.onrender.com
 
 ## La prochaine action
 
-Étape 9 : appeler Gemini depuis le code (cas à choisir : résumer les échanges ou suggérer la prochaine relance). Ensuite : MOpT.
+Étape 9 : 9a service d'appel IA créé, 9b résumer les échanges, 9c suggérer une relance, 9d préparer un appel, 9e dictée micro (Web Speech API, navigateur), 9f rapport pédagogique global. Prochaine action : obtenir une clé valide (DeepSeek `sk-...` ou OpenRouter `sk-or-...`) et tester les 4 boutons IA. Ensuite : MOpT.
 
 Décisions MPD :
 - Format Merise : cartouche (Table, Support, Organisation, Longueur + Clé primaire) puis 5 colonnes (Variable, Description, Type, Taille, Remarque).
@@ -159,6 +160,17 @@ Déroulement : tous les jours sans heure fixe. PF7 et PF9 : quotidien, temps dif
 - Données existantes migrées : 3 `Inscrite` -> `Abonnée`. Suite verte : 22 runs, 47 assertions, 0 failure.
 - Piège : `"Abonnée"` est sensible à la casse et à l’accent. `"abonnee"`, `"abonnée"`, `"Abonnee"` sont refusés par la validation `inclusion`. Copier depuis `ETAPES` plutôt que retaper.
 - Piège : `self.inscrite_le = Date.today` (setter) mais `update!(inscrite_le: ...)` (clé de hash, sans `self.`). La ligne `inscrite_le = Date.today` sans `self.` ne servait à rien et a été supprimée.
+
+## Décisions design (2026-12-19)
+
+- Thème clair, couleur principale `#1f4b6e` validée par Bangaly, fond `#f6f8fb`, surface blanche.
+- Aucun framework CSS ajouté : uniquement `app/assets/stylesheets/application.css` avec Propshaft.
+- Layout : topbar bleue, navigation Écoles / À relancer / Nouveau membre (admin), flash `notice`/`alert`, container max 1100px.
+- Composants : `.card`, `.table-responsive`, `.btn`, `.btn-secondary`, `.btn-sm`, badges colorés par étape/statut, `.ai-result`, `.field`, `.radio-group`, `.details-form`, `.auth-card`, `.summary-grid`, `.empty-state`.
+- Pages relookées : `ecoles/index`, `ecoles/show`, `ecoles/a_relancer`, `ecoles/new`, `ecoles/edit`, `sessions/new`, `membres/new`.
+- Nettoyages : doublon “2000 caractères” supprimé sur `show`, `flash.now[:alert]` local supprimé dans `sessions/new` (le layout affiche déjà `alert`), champ mot de passe en `password_field`.
+- Vérifications : `bin/rails test` 22 runs, 47 assertions, 0 failure ; `bin/rails zeitwerk:check` OK ; toutes les vues compilent via `ApplicationController.render`.
+- Blocage restant : la clé DeepSeek actuelle est invalide (401), les 4 boutons IA affichent “Erreur API (401)” tant qu’une clé valide n’est pas mise dans les credentials.
 
 ## Notes et pièges rencontrés
 

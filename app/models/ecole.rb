@@ -25,17 +25,17 @@ end
   dernier = echanges.maximum(:date)
   return false if dernier.nil?
   return false if etape == "Perdue"
-  (Date.today - dernier) > 30
+  (Date.today - dernier.to_date) > 30
  end
  def demo_sans_suite?
   return false unless etape == "Démo faite"
-  dernier = echanges.where(type_echan: "démo").maximum(:date)
+  dernier = echanges.where(type_echan: "Démo").maximum(:date)
   return false if dernier.nil?
-  (Date.today - dernier) > 7
+  (Date.today - dernier.to_date) > 7
  end
   def abonnee_sans_demarrage?
   return false unless etape == "Abonnée"
-  reference = echanges.maximum(:date) || inscrite_le || created_at.to_date
+  reference = echanges.maximum(:date)&.to_date || inscrite_le || created_at.to_date
   (Date.today - reference) > 14
 end
  def a_relancer?

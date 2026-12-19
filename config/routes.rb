@@ -1,7 +1,13 @@
 Rails.application.routes.draw do
   resources :ecoles, except: [:destroy] do
+    member do
+      post :resumer
+      post :suggerer_relance
+      post :preparer_appel
+    end
     collection do
       get :a_relancer
+      post :rapport_pedagogique
     end
      resources :contacts, only: [:create]
      resources :relances, only: [:create, :update]
