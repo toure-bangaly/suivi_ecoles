@@ -3,7 +3,7 @@
 > Journal de la reconstruction, pour reprendre le travail à chaque session.
 > Projet : `suivi_ecoles` (Ruby on Rails 8 + PostgreSQL), sur Ubuntu.
 
-## Où on en est (mis à jour le 2026-12-19)
+## Où on en est (mis à jour le 2026-12-21)
 
 | Étape | Sujet | État |
 |---|---|---|
@@ -25,15 +25,15 @@
 | 8e | MOT (organisation des traitements) | fait (tableau 11 PF, schémas MCT reliés, acteurs/lieux/ressources) |
 | 8f | MPD (Modèle Physique de Données) | fait (5 tables Merise vérifiées, 2026-12-14) |
 | 8g | Refonte étape + nouveaux champs école | fait (Abonnée, statut/type_ecole/cycle/drena/nombres, tests 22/22) |
-| 9 | Appeler une IA depuis le code (OpenRouter) | en cours |
+| 9 | Appeler une IA depuis le code (OpenRouter) | fait (2026-12-21, clé valide, 4 boutons testés, dictée Chrome) |
 | 10 | Git, GitHub, mise en ligne | fait (app live sur Render, 1er admin prod créé, connexion OK) |
 | 11 | Mise en forme professionnelle (thème clair bleu) | fait (2026-12-19, layout + vues + CSS, tests verts) |
 
-Dernier commit : `878830b` "Mise à jour schema.rb : nouveaux champs écoles" (après `3cb7bd3` "Refonte école : étapes et nouveaux champs"). Remote : `origin` https://github.com/toure-bangaly/suivi_ecoles.git (main). URL : https://suivi-ecoles.onrender.com
+Dernier commit de code : `fd5907d` "Étape 9 : OpenRouter, PRG des boutons IA et dictée Chrome" (après `6de9f8f` "Étape 9 : appels IA, dictée et refonte interface"); ce journal est commité à part juste après. Remote : `origin` https://github.com/toure-bangaly/suivi_ecoles.git (main). URL : https://suivi-ecoles.onrender.com . Déploiement Render vérifié le 2026-12-21 (route `POST /ecoles/:id/transcrire` active en prod).
 
 ## La prochaine action
 
-Étape 9 : 9a service d'appel IA créé, 9b résumer les échanges, 9c suggérer une relance, 9d préparer un appel, 9e dictée micro (Web Speech API, navigateur), 9f rapport pédagogique global. Prochaine action : obtenir une clé valide (DeepSeek `sk-...` ou OpenRouter `sk-or-...`) et tester les 4 boutons IA. Ensuite : MOpT.
+Étape 9 terminée : 9a service OpenRouter (`deepseek/deepseek-chat`), 9b résumer, 9c suggérer une relance, 9d préparer un appel, 9e dictée Web Speech (Chrome/Edge), 9f rapport pédagogique. Les 4 boutons IA utilisent le pattern PRG (flash + redirect) pour éviter l'erreur au refresh. Prochaine action : MOpT. Reste en attente : dictée Firefox (Web Speech non supporté ; transcription OpenRouter possible si solde >= 0,50 $ pour l'audio, erreur 402 sinon).
 
 Décisions MPD :
 - Format Merise : cartouche (Table, Support, Organisation, Longueur + Clé primaire) puis 5 colonnes (Variable, Description, Type, Taille, Remarque).
@@ -170,7 +170,9 @@ Déroulement : tous les jours sans heure fixe. PF7 et PF9 : quotidien, temps dif
 - Pages relookées : `ecoles/index`, `ecoles/show`, `ecoles/a_relancer`, `ecoles/new`, `ecoles/edit`, `sessions/new`, `membres/new`.
 - Nettoyages : doublon “2000 caractères” supprimé sur `show`, `flash.now[:alert]` local supprimé dans `sessions/new` (le layout affiche déjà `alert`), champ mot de passe en `password_field`.
 - Vérifications : `bin/rails test` 22 runs, 47 assertions, 0 failure ; `bin/rails zeitwerk:check` OK ; toutes les vues compilent via `ApplicationController.render`.
-- Blocage restant : la clé DeepSeek actuelle est invalide (401), les 4 boutons IA affichent “Erreur API (401)” tant qu’une clé valide n’est pas mise dans les credentials.
+- Blocage ancien levé : la clé DeepSeek invalide (401) a été remplacée par une clé OpenRouter valide dans les credentials chiffrés.
+- Les 4 boutons IA passent par `flash[...]` puis `redirect_to` (PRG) ; `data: { turbo: false }` sur les `button_to`.
+- Dictée revenue à la Web Speech API (Chrome/Edge) : Firefox affiche “Dictée non supportée par ce navigateur”. Le code `transcrire` (OpenRouter STT) est conservé côté serveur mais non branché au navigateur ; OpenRouter exige >= 0,50 $ de solde pour l'audio (402).
 
 ## Notes et pièges rencontrés
 
