@@ -1,18 +1,19 @@
 Rails.application.routes.draw do
   resources :ecoles, except: [:destroy] do
-    member do
-      post :resumer
-      post :suggerer_relance
-      post :preparer_appel
-    end
-    collection do
-      get :a_relancer
-      post :rapport_pedagogique
-    end
-     resources :contacts, only: [:create]
-     resources :relances, only: [:create, :update]
-     resources :echanges, only: [:create]
+  member do
+    post :resumer
+    post :suggerer_relance
+    post :preparer_appel
+    post :transcrire
   end
+  collection do
+    get :a_relancer
+    post :rapport_pedagogique
+  end
+  resources :contacts, only: [:create]
+  resources :relances, only: [:create, :update]
+  resources :echanges, only: [:create]
+end
   resources :membres, only: [:index, :new, :create]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

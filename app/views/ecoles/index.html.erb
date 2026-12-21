@@ -6,14 +6,14 @@
   <div class="actions">
     <%= link_to "Ajouter une école", new_ecole_path, class: "btn" %>
     <%= link_to "À relancer", a_relancer_ecoles_path, class: "btn btn-secondary" %>
-    <%= button_to "Rapport pédagogique global", rapport_pedagogique_ecoles_path, method: :post, class: "btn btn-secondary" %>
+    <%= button_to "Rapport pédagogique global", rapport_pedagogique_ecoles_path, method: :post, class: "btn btn-secondary", data: { turbo: false } %>
   </div>
 </div>
 
-<% if @rapport.present? %>
+<% if flash[:rapport].present? %>
   <div class="card ai-result">
     <strong>Rapport pédagogique</strong>
-    <%= simple_format(@rapport) %>
+    <%= simple_format(flash[:rapport]) %>
   </div>
 <% end %>
 

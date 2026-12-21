@@ -40,13 +40,13 @@
 <section class="card">
   <h2>Relances</h2>
   <div class="actions">
-    <%= button_to "Suggérer une relance", suggerer_relance_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+    <%= button_to "Suggérer une relance", suggerer_relance_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm", data: { turbo: false } %>
   </div>
 
-  <% if @suggestion_relance.present? %>
+  <% if flash[:suggestion_relance].present? %>
     <div class="ai-result">
       <strong>Suggestion</strong>
-      <%= simple_format(@suggestion_relance) %>
+      <%= simple_format(flash[:suggestion_relance]) %>
     </div>
   <% end %>
 
@@ -87,13 +87,13 @@
 <section class="card">
   <h2>Contacts</h2>
   <div class="actions">
-    <%= button_to "Préparer un appel", preparer_appel_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+    <%= button_to "Préparer un appel", preparer_appel_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm", data: { turbo: false } %>
   </div>
 
-  <% if @preparation_appel.present? %>
+  <% if flash[:preparation_appel].present? %>
     <div class="ai-result">
       <strong>Préparation d'appel</strong>
-      <%= simple_format(@preparation_appel) %>
+      <%= simple_format(flash[:preparation_appel]) %>
     </div>
   <% end %>
 
@@ -131,13 +131,13 @@
 <section class="card">
   <h2>Échanges</h2>
   <div class="actions">
-    <%= button_to "Résumer les échanges", resumer_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm" %>
+    <%= button_to "Résumer les échanges", resumer_ecole_path(@ecole), method: :post, class: "btn btn-secondary btn-sm", data: { turbo: false } %>
   </div>
 
-  <% if @resume.present? %>
+  <% if flash[:resume].present? %>
     <div class="ai-result">
       <strong>Résumé</strong>
-      <%= simple_format(@resume) %>
+      <%= simple_format(flash[:resume]) %>
     </div>
   <% end %>
 
